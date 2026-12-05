@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tab Sorter</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div class="brand">
+          <img src="../icons/icon48.png" alt="" class="logo" width="22" height="22" />
+          <h1>Tab Sorter</h1>
+        </div>
+        <span id="tab-count" class="badge" aria-live="polite">0 tabs</span>
+      </header>
+
+      <section class="direction-group" role="group" aria-label="Sort direction">
+        <button
+          id="dir-asc"
+          type="button"
+          class="segment-btn is-active"
+          data-direction="asc"
+          aria-pressed="true"
+        >
+          A &rarr; Z
+        </button>
+        <button
+          id="dir-desc"
+          type="button"
+          class="segment-btn"
+          data-direction="desc"
+          aria-pressed="false"
+        >
+          Z &rarr; A
+        </button>
+      </section>
+
+      <section class="actions">
+        <button id="sort-title-btn" type="button" class="action-btn">
+          <span class="action-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 5h8M3 10h6M3 15h4" />
+              <path d="M14 5v10m0 0-2.5-2.5M14 15l2.5-2.5" />
+            </svg>
+          </span>
+          <span class="action-copy">
+            <span class="action-title">Sort by Title</span>
+            <span class="action-sub">Alphabetical by page title</span>
+          </span>
+        </button>
+
+        <button id="sort-domain-btn" type="button" class="action-btn">
+          <span class="action-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="10" cy="10" r="7.5" />
+              <path d="M2.8 10h14.4" />
+              <path d="M10 2.5a11 11 0 0 1 0 15M10 2.5a11 11 0 0 0 0 15" />
+            </svg>
+          </span>
+          <span class="action-copy">
+            <span class="action-title">Sort by Domain</span>
+            <span class="action-sub">Grouped by website domain</span>
+          </span>
+        </button>
+      </section>
+
+      <section class="options">
+        <fieldset class="radio-group">
+          <legend class="section-label">Windows</legend>
+          <label class="option-row">
+            <input type="radio" name="window-scope" value="current" checked />
+            <span>Sort current window only</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="window-scope" value="all" />
+            <span>Sort all windows</span>
+          </label>
+          <label class="option-row">
+            <input type="radio" name="window-scope" value="merge" />
+            <span>Merge all windows while sorting</span>
+          </label>
+        </fieldset>
+
+        <div class="extra-options">
+          <label class="option-row">
+            <input id="opt-include-pinned" type="checkbox" />
+            <span>Include pinned tabs</span>
+          </label>
+          <label class="option-row">
+            <input id="opt-close-duplicates" type="checkbox" />
+            <span>Close duplicate tabs</span>
+          </label>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div id="status-bar" class="status-bar" role="status" aria-live="polite">
+          <span id="status-text" class="status-text">
+            Set shortcuts at
+            <a id="shortcuts-link" href="chrome://extensions/shortcuts" class="status-link">chrome://extensions/shortcuts</a>
+          </span>
+          <button id="undo-btn" type="button" class="undo-btn" hidden>Undo</button>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
