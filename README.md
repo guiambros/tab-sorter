@@ -14,7 +14,6 @@
   <img src="https://img.shields.io/badge/Permissions-tabs%20%7C%20tabGroups%20%7C%20storage-2563EB?style=flat-square" alt="Minimal Permissions" />
 </p>
 
----
 
 ## Features
 
@@ -29,7 +28,7 @@
 - **Optional Keyboard Shortcuts**: Unassigned by default to avoid conflicts with other extensions; configure custom shortcuts anytime in Chrome Keyboard Shortcuts.
 - **Light & Dark Mode**: Automatically adapts to your system theme.
 
----
+<br>
 
 ## How Sorting Works
 
@@ -42,7 +41,7 @@ Pinned tabs always remain at the start of the tab strip. When ***Include pinned 
 
 **Tab Groups** are always preserved: all Tab Groups are moved to the start of the unpinned section (right after pinned tabs) and ordered by Tab Group title (natural, case-insensitive, respecting `A → Z` / `Z → A`, with unnamed groups placed after named groups). Tabs inside each Tab Group are sorted individually within their own group (preserving each group's title, color, and collapsed state), followed by all ungrouped tabs sorted together. Undo restores both the original group/tab positions and any merged windows.
 
----
+<br>
 
 ## Installation
 
@@ -62,7 +61,7 @@ Pinned tabs always remain at the start of the tab strip. When ***Include pinned 
 5. Click **Load unpacked** and select this repository's root folder (the folder containing `manifest.json`).
 6. *(Optional)* Click the puzzle-piece icon in the toolbar and pin **Tab Sorter** for one-click access.
 
----
+<br>
 
 ## Usage & Keyboard Shortcuts
 
@@ -75,30 +74,17 @@ Click the **Tab Sorter** toolbar icon to open the popup, pick your sort directio
 
 Both commands are intentionally left unassigned by default so they won't conflict with other extensions. You can bind your preferred keys anytime at `chrome://extensions/shortcuts`.
 
----
-
-## Permissions & Privacy
-
-Tab Sorter runs **100% locally** in your browser with **zero network requests, analytics, or external dependencies**.
-
-- `tabs`: Required to read tab titles/URLs, reorder tabs with `chrome.tabs.move`, and maintain group membership.
-- `tabGroups`: Required to read Tab Group titles/metadata and move Tab Groups intact (both to the front of a window and across windows when merging, preserving each group's title, color, and collapsed state).
-- `storage`: Required to persist your sorting preferences (`chrome.storage.local`) and temporary undo snapshots (`chrome.storage.session`).
-
----
+<br>
 
 ## Project Structure
 
 ```text
 .
 ├── manifest.json          # Chrome Extension Manifest V3 configuration
+├── PRIVACY.md             # Privacy policy
 ├── README.md              # Documentation
-├── assets/
-│   └── logo.png           # Extension brand logo
-├── icons/
-│   ├── icon16.png         # Toolbar / favicon icon (16×16)
-│   ├── icon48.png         # Extensions page icon (48×48)
-│   └── icon128.png        # Web Store / high-DPI icon (128×128)
+├── assets/                # Extension brand logo and screenshots
+├── icons/                 # Toolbar icons (16x16, 48x48, 128x128)
 ├── src/
 │   ├── sorter.js          # Core sorting engine & Chrome tab orchestration
 │   ├── background.js      # MV3 service worker for keyboard shortcuts
@@ -109,7 +95,7 @@ Tab Sorter runs **100% locally** in your browser with **zero network requests, a
     └── sorter.test.mjs    # Unit tests for sorting, domain parsing & undo
 ```
 
----
+<br>
 
 ## Development & Testing
 
@@ -123,7 +109,17 @@ node --test tests/sorter.test.mjs
 
 **Important:** Open an Issue if you'd like to report bugs or feature requests. For security, all PRs will be rejected; open an issue instead.
 
----
+<br>
+
+## Permissions & Privacy
+
+Tab Sorter runs **100% locally** in your browser with **zero network requests, analytics, or external dependencies**.
+
+- `tabs`: Required to read tab titles/URLs, reorder tabs with `chrome.tabs.move`, and maintain group membership.
+- `tabGroups`: Required to read Tab Group titles/metadata and move Tab Groups intact (both to the front of a window and across windows when merging, preserving each group's title, color, and collapsed state).
+- `storage`: Required to persist your sorting preferences (`chrome.storage.local`) and temporary undo snapshots (`chrome.storage.session`).
+
+<br>
 
 ## AI Disclaimer
 
