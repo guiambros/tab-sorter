@@ -5,7 +5,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT_DIR"
 
 VERSION="$(python3 -c "import json; print(json.load(open('manifest.json'))['version'])")"
-OUT_FILE="${1:-tab-sorter-${VERSION}.zip}"
+OUT_FILE="extension/${1:-tab-sorter-${VERSION}.zip}"
 
 RUNTIME_PATHS=(
   "manifest.json"
