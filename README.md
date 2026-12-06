@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" alt="Tab Sorter Logo" width="140" />
+  <img src="assets/promo-marquee-1400x560.png" />
 </p>
 
 <h1 align="center">Tab Sorter++</h1>

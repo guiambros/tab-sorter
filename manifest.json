@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tab Sorter++",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "description": "One-click Chrome tab sorting by title or domain with Tab Group ordering, window merging, exact-URL deduplication, and instant Undo.",
   "permissions": [
     "tabs",
