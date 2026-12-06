@@ -5,7 +5,7 @@
 <h1 align="center">Tab Sorter</h1>
 
 <p align="center">
-  A lightweight, privacy-first Chrome extension (Manifest V3) to sort your browser tabs alphabetically by <strong>page title</strong> or grouped by <strong>website domain</strong>.
+  A lightweight, privacy-first Chrome extension to sort your browser tabs alphabetically by <strong>page title</strong> or grouped by <strong>website domain</strong>. Compatible with Manifest V3.
 </p>
 
 <p align="center">
@@ -18,33 +18,37 @@
 
 ## Features
 
-- **Sort by Title** — Case-insensitive, natural numeric alphabetical sorting (e.g., `Issue 2` sorts before `Issue 10`). Falls back to URL for tabs still loading a title.
-- **Sort by Domain** — Groups tabs by normalized hostname (strips leading `www.`) and tie-breaks tabs on the same domain by the rest of the URL (port, path, query, and hash) with natural numeric ordering.
-- **Ascending & Descending (`A → Z` / `Z → A`)** — Switch sort direction with a single click.
-- **Tab Group Safe & Ordered** — Moves Chrome Tab Groups to the start of the window (right after pinned tabs), sorts groups alphabetically by group title (named groups first, unnamed after), sorts tabs individually within each group, and sorts all ungrouped tabs right after the groups.
-- **Pinned Tab Safety** — Keeps pinned tabs untouched by default, with an optional toggle to sort pinned tabs within the pinned section while respecting Chrome's pinned/unpinned boundary.
-- **Current Window, All Windows, or Merge Windows** — Sort just your active browser window, sort every open window independently, or merge all normal browser windows into the current window while sorting (preserving Tab Groups and pinned tabs from other windows, while skipping popups and separate incognito profiles).
-- **Close Duplicate Tabs** — Optional toggle to close tabs with the exact same URI (including path, query parameters, and hash), keeping one copy per URI (preferring pinned > active > grouped > earliest tab).
-- **One-Click Undo** — Restore your previous tab order right from the popup (including recreating merged windows, restoring Tab Groups, and reopening closed duplicate tabs; gracefully skips any tabs closed manually since sorting).
-- **Optional Keyboard Shortcuts** — Unassigned by default to avoid conflicts with other extensions; configure custom shortcuts anytime in Chrome.
-- **Light & Dark Mode** — Automatically adapts to your system theme.
+- **Sort by Title**: Case-insensitive, natural numeric alphabetical sorting (e.g., `Issue 2` sorts before `Issue 10`). Falls back to URL for tabs still loading a title.
+- **Sort by Domain**: Groups tabs by normalized hostname (strips leading `www.`) and tie-breaks tabs on the same domain by the rest of the URL (port, path, query, and hash) with natural numeric ordering.
+- **Ascending & Descending (`A → Z` / `Z → A`)**: Switch ascending / descending sort direction with a single click.
+- **Preserve Tab Groups**: Moves Chrome Tab Groups to the start of the window (right after pinned tabs), sorts alphabetically by group title, and sorts tabs individually within each group.
+- **Preerve Pinned Tabs**: Keeps pinned tabs untouched by default, with an optional toggle to sort pinned tabs within the pinned section while respecting Chrome's pinned/unpinned boundary.
+- **Current Window**, **All Windows**, or **Merge Windows**: Sort just your active browser window, sort every open window independently, or merge all normal browser windows into the current window while sorting (preserving Tab Groups and pinned tabs from other windows, while skipping popups and separate incognito profiles).
+- **Close Duplicate Tabs**: Optional toggle to close tabs with the exact same URI (including path, query parameters, and hash), keeping one copy per URI (preferring pinned > active > grouped > earliest tab).
+- **One-Click Undo**: Restore your previous tab order right from the extensions popup, including recreating merged windows, restoring Tab Groups, and reopening closed duplicate tabs. Gracefully skips any tabs closed manually since sorting.
+- **Optional Keyboard Shortcuts**: Unassigned by default to avoid conflicts with other extensions; configure custom shortcuts anytime in Chrome Keyboard Shortcuts.
+- **Light & Dark Mode**: Automatically adapts to your system theme.
 
 ---
 
 ## How Sorting Works
 
-| Mode | Primary Key | Tie-Breakers | Special Cases |
+| Mode | Primary Key | Order | Special Cases |
 | --- | --- | --- | --- |
-| **Title** | Page title (`Intl.Collator` with `numeric: true`, `sensitivity: 'base'`) | Tab URL, original tab index | Uses `url` / `pendingUrl` if the title is empty |
-| **Domain** | Normalized hostname for `http://` & `https://` (strips leading `www.`) | Rest of URL (port, path, query, hash), full URL, page title, original tab index | Non-web schemes (`chrome://`, `file://`, `about:`) are grouped cleanly after web domains; empty/malformed URLs last |
+| **Title** | Page title<br>(`Intl.Collator` with `numeric: true`, `sensitivity: 'base'`) | 1) title<br>2) full URL<br>3) original tab index | Uses `url` / `pendingUrl` if the title is empty |
+| **Domain** | Normalized hostname for `http://` & `https://` (strips leading `www.`) | 1) domain<br>2) full URL<br>3) page title<br>4) original tab index | Non-web schemes (`chrome://`, `file://`, `about:`) are grouped after web domains; empty/malformed URLs last |
 
-Pinned tabs always remain at the start of the tab strip. When **Include pinned tabs** is unchecked (default), pinned tabs are left in their exact order and only unpinned tabs are sorted. When checked, pinned tabs are sorted among themselves and unpinned tabs are sorted among themselves.
+Pinned tabs always remain at the start of the tab strip. When ***Include pinned tabs*** is unchecked (default), pinned tabs are left in their exact order and only unpinned tabs are sorted. When checked, pinned tabs are sorted among themselves.
 
 **Tab Groups** are always preserved: all Tab Groups are moved to the start of the unpinned section (right after pinned tabs) and ordered by Tab Group title (natural, case-insensitive, respecting `A → Z` / `Z → A`, with unnamed groups placed after named groups). Tabs inside each Tab Group are sorted individually within their own group (preserving each group's title, color, and collapsed state), followed by all ungrouped tabs sorted together. Undo restores both the original group/tab positions and any merged windows.
 
 ---
 
-## Installation (Load Unpacked)
+## Installation
+
+**Recommended:** Install from the Google Web Chrome Store here.
+
+**Alternative Installation for Local Development:**
 
 1. Clone or download this repository:
    ```bash
@@ -54,9 +58,9 @@ Pinned tabs always remain at the start of the tab strip. When **Include pinned t
    ```
    chrome://extensions
    ```
-3. Enable **Developer mode** using the toggle in the top-right corner.
-4. Click **Load unpacked** and select this repository's root folder (the folder containing `manifest.json`).
-5. *(Optional)* Click the puzzle-piece icon in the toolbar and pin **Tab Sorter** for one-click access.
+4. Enable **Developer mode** using the toggle in the top-right corner.
+5. Click **Load unpacked** and select this repository's root folder (the folder containing `manifest.json`).
+6. *(Optional)* Click the puzzle-piece icon in the toolbar and pin **Tab Sorter** for one-click access.
 
 ---
 
@@ -77,9 +81,9 @@ Both commands are intentionally left unassigned by default so they won't conflic
 
 Tab Sorter runs **100% locally** in your browser with **zero network requests, analytics, or external dependencies**.
 
-- `tabs` — Required to read tab titles/URLs, reorder tabs with `chrome.tabs.move`, and maintain group membership.
-- `tabGroups` — Required to read Tab Group titles/metadata and move Tab Groups intact (both to the front of a window and across windows when merging, preserving each group's title, color, and collapsed state).
-- `storage` — Required to persist your sorting preferences (`chrome.storage.local`) and temporary undo snapshots (`chrome.storage.session`).
+- `tabs`: Required to read tab titles/URLs, reorder tabs with `chrome.tabs.move`, and maintain group membership.
+- `tabGroups`: Required to read Tab Group titles/metadata and move Tab Groups intact (both to the front of a window and across windows when merging, preserving each group's title, color, and collapsed state).
+- `storage`: Required to persist your sorting preferences (`chrome.storage.local`) and temporary undo snapshots (`chrome.storage.session`).
 
 ---
 
@@ -109,7 +113,7 @@ Tab Sorter runs **100% locally** in your browser with **zero network requests, a
 
 ## Development & Testing
 
-Core sorting logic in `src/sorter.js` is written as standard ES modules with zero build steps—edit files and click **Reload** on `chrome://extensions` to test changes immediately.
+Core sorting logic in `src/sorter.js` is written as standard ES modules with zero build steps -- edit files and click **Reload** on `chrome://extensions` to test changes immediately.
 
 Run the unit test suite with Node.js (v18+):
 
@@ -117,8 +121,10 @@ Run the unit test suite with Node.js (v18+):
 node --test tests/sorter.test.mjs
 ```
 
+**Important:** Open an Issue if you'd like to report bugs or feature requests. For security, all PRs will be rejected; open an issue instead.
+
 ---
 
 ## AI Disclaimer
 
-This extension (code, tests, logo, and documentation) was written with **Google's Antigravity Neon v4**.
+This extension (code, tests, logo, and documentation) was written with **Google's Antigravity Neon v4**. The code was reviewed manually. This readme was created by AI but edited and carefully reviewed by a human.
