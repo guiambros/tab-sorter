@@ -2,9 +2,7 @@
 .DS_Store
 Thumbs.db
 *.swp
-*.swo
 .vscode/
-.idea/
 
 # Packaged extension artifacts
 *.crx
@@ -14,3 +12,7 @@ Thumbs.db
 # Logs & temporary files
 *.log
 node_modules/
+.gitignore
+
+# Google Webstore Extension files
+extension/
