@@ -116,3 +116,9 @@ Run the unit test suite with Node.js (v18+):
 ```bash
 node --test tests/sorter.test.mjs
 ```
+
+---
+
+## AI Disclaimer
+
+This extension (code, tests, logo, and documentation) was written with **Google's Antigravity Neon v4**.
