@@ -2,7 +2,7 @@
   <img src="assets/logo.png" alt="Tab Sorter Logo" width="140" />
 </p>
 
-<h1 align="center">Tab Sorter</h1>
+<h1 align="center">Tab Sorter++</h1>
 
 <p align="center">
   A lightweight, privacy-first Chrome extension to sort your browser tabs alphabetically by <strong>page title</strong> or grouped by <strong>website domain</strong>. Compatible with Manifest V3.
