@@ -48,7 +48,7 @@ Pinned tabs always remain at the start of the tab strip. When **Include pinned t
 
 1. Clone or download this repository:
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/guiambros/tab-sorter.git
    ```
 2. Open Chrome (or any Chromium-based browser such as Brave, Edge, or Arc) and navigate to:
    ```
